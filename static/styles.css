@@ -1,0 +1,227 @@
+/* === GENERAL STYLES === */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f9fafc;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px 30px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* === HEADINGS === */
+h1 {
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+h2 {
+    font-weight: 500;
+    margin: 30px 0 15px 0;
+    color: #34495e;
+}
+
+/* === METRIC BUTTONS & INPUTS === */
+.button-group {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.metric-btn {
+    padding: 10px 20px;
+    font-size: 15px;
+    border: none;
+    border-radius: 6px;
+    background-color: #dce3f2;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.metric-btn:hover {
+    background-color: #c1d1f7;
+}
+
+.metric-btn.active {
+    background-color: #4a90e2;
+    color: #fff;
+    box-shadow: 0 0 6px rgba(74, 144, 226, 0.6);
+}
+
+#TopkButt,
+#tagQueryInput {
+    margin: 10px 5px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+#TopkButt {
+    width: 120px;
+    text-align: center;
+}
+
+#tagQueryInput {
+    width: 300px;
+}
+
+/* === SEARCH MODE BUTTONS (NEW) === */
+.search-mode-controls {
+    margin-top: 20px;
+    padding: 15px 0;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.search-mode-btn {
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.primary-btn {
+    /* Search by Image */
+    background-color: #2ecc71; /* Green */
+    color: white;
+}
+
+.primary-btn:hover {
+    background-color: #27ae60;
+    box-shadow: 0 4px 10px rgba(46, 204, 113, 0.4);
+}
+
+.secondary-btn {
+    /* Search by Text */
+    background-color: #f39c12; /* Orange */
+    color: white;
+}
+
+.secondary-btn:hover {
+    background-color: #e67e22;
+    box-shadow: 0 4px 10px rgba(243, 156, 18, 0.4);
+}
+
+/* === DROP ZONE === */
+.drop-zone {
+    border: 2px dashed #4a90e2;
+    border-radius: 10px;
+    padding: 30px;
+    background-color: #f0f6ff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 20px auto;
+    min-height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.drop-zone span {
+    color: #7f8c8d;
+    font-size: 15px;
+}
+
+.drop-zone.highlight {
+    background-color: #e6f0ff;
+    border-color: #2e73df;
+    box-shadow: 0 0 10px rgba(46, 115, 223, 0.4);
+}
+
+/* === UPLOAD BUTTON === */
+#upload_btn,
+#change_image_btn {
+    /* Applied to both upload and change button */
+    padding: 10px 20px;
+    font-size: 15px;
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+}
+
+#upload_btn:hover,
+#change_image_btn:hover {
+    background-color: #357ab7;
+}
+
+/* === UPLOADED IMAGE PREVIEW === */
+.drop-zone img {
+    border-radius: 10px;
+    max-width: 100%;
+    max-height: 150px; /* Constrain height */
+    object-fit: contain;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* === RESULTS GRID === */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.grid-item-wrapper {
+    text-align: center;
+}
+
+.grid-item {
+    width: 100%;
+    height: 150px; /* Fixed height for uniformity */
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    object-fit: cover;
+    border: 1px solid #ddd;
+}
+
+.grid-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 600px) {
+    .container {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    .search-mode-controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .search-mode-btn {
+        width: 100%;
+    }
+
+    #TopkButt,
+    #tagQueryInput {
+        width: 100%;
+    }
+}

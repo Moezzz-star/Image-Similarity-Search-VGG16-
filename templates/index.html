@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Similarity Search</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Image Similarity Search (VGG16)</h1>
+    
+        <div id="drop_zone" class="drop-zone">
+      <span>Drag & drop an image here for **Vector Search** or</span>
+      <button id="upload_btn">Upload Image</button>
+    </div>
+    
+    <div class="search-mode-controls">
+        <button id="search_by_image_btn" class="search-mode-btn primary-btn">🔎 Search by Image</button>
+        <button id="search_by_tags_btn" class="search-mode-btn secondary-btn">📝 Search by Text</button>
+    </div>
+    
+    <div class="input-controls">
+        <h2>Parameters & Text Filter</h2>
+        <div class="button-group metric-group">
+            <button class="metric-btn active" data-metric="cosineSimilarity(params.query_vector, 'image_embedding') + 1.0">Cosine</button>
+            <button class="metric-btn" data-metric="1 / (1 + l1norm(params.query_vector, 'image_embedding'))">L1 Norm</button>
+            <button class="metric-btn" data-metric="1 / (1 + l2norm(params.query_vector, 'image_embedding'))">Euclidean</button>
+        </div>
+
+        <input id="TopkButt" type="number" placeholder="Top K (default 5)" min="1">
+        <input id="tagQueryInput" type="text" placeholder="Enter keywords for text search...">
+    </div>
+
+    <div id="output"></div>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
